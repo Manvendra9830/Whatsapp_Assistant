@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+vera_state.db
+*.db-journal
+.env
