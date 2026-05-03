@@ -67,6 +67,23 @@ class ReplyRequest(BaseModel):
     turn_number: int
 
 
+# ─── Endpoint 0: Root ─────────────────────────────────────────────────────────
+
+@app.get("/")
+async def root():
+    """Welcome message and server status."""
+    return {
+        "message": "Vera Merchant AI Assistant is running",
+        "endpoints": [
+            "/v1/healthz",
+            "/v1/metadata",
+            "/v1/context",
+            "/v1/tick",
+            "/v1/reply"
+        ]
+    }
+
+
 # ─── Endpoint 1: Health Check ─────────────────────────────────────────────────
 
 @app.get("/v1/healthz")
